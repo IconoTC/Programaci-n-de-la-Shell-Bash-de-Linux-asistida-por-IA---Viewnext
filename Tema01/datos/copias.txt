@@ -1,0 +1,10 @@
+Política de copias de seguridad
+
+Las copias de seguridad se hacen cada noche en el servidor central.
+Cada copia guarda los ficheros modificados ese día y se conserva
+durante treinta días. Pasado ese plazo, el sistema borra las copias
+más antiguas de forma automática.
+
+El responsable de sistemas revisa cada semana el informe de copias.
+Si una copia falla, abre una incidencia y repite el proceso a mano.
+Una copia que nunca se ha probado no es una copia fiable.

@@ -1,0 +1,7 @@
+# Ficheros temporales de editores (nano, vim)
+*.swp
+*~
+
+# Ficheros del sistema
+.DS_Store
+Thumbs.db
