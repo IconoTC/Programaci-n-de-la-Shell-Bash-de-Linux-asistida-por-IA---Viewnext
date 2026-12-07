@@ -1,0 +1,18 @@
+Escribe una función Bash llamada revisar_discos que reciba dos argumentos: un fichero
+con la salida de df -P y un umbral numérico. La primera línea es la cabecera. En las
+demás, el campo 5 es el porcentaje de uso (por ejemplo 66%) y el campo 6 es el punto
+de montaje.
+1) Usa un único awk sobre el fichero "$1" y pásale el umbral "$2" con la opción -v,
+en una variable de awk llamada umbral.
+2) El programa de awk tiene solo dos bloques: uno con la condición NR > 1 y el bloque
+END. Todas las órdenes de cada línea van dentro de las llaves del primero.
+3) Dentro del primer bloque asigna a estado el texto OK. Después, con un if sin else,
+si $5+0 es mayor o igual que umbral, asigna a estado el texto ALERTA y suma 1 a la
+variable alertas. No guardes $5+0 en ninguna variable.
+4) Termina el primer bloque escribiendo con print el campo 6, el campo 5 y la
+variable estado, separados por comas. Un ejemplo de línea de salida es:
+/var 96% ALERTA
+5) En el bloque END escribe siempre "Sistemas en alerta: N", donde N es alertas+0. No
+uses if en END.
+Escribe solo la definición de la función, sin shebang y sin llamarla.
+Devuelve solo el código, dentro de un único bloque.

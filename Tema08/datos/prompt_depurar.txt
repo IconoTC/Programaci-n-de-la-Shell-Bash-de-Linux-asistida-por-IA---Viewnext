@@ -1,0 +1,2 @@
+El siguiente script Bash falla. Explica en español la causa del error en
+una o dos frases y escribe el script corregido completo, en un único bloque.

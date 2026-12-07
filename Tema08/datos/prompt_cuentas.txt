@@ -1,0 +1,16 @@
+Escribe una función Bash llamada resumir_cuentas que reciba como primer argumento un
+fichero con el formato de /etc/passwd: campos separados por dos puntos, el campo 1 es
+el nombre y el campo 3 es el UID.
+1) Usa un único awk con la opción -F: y escribe el fichero "$1" justo después de la
+comilla que cierra el programa, en la misma línea.
+2) Escribe en el programa de awk dos reglas independientes, cada una con su condición
+delante de las llaves. No uses if ni else.
+3) Primera regla, con la condición $3 < 1000: usa printf con el formato
+"sistema: %s\n" y el campo 1, y suma 1 a la variable sistema.
+4) Segunda regla, con la condición $3 >= 1000: usa printf con el formato
+"normal: %s\n" y el campo 1, y suma 1 a la variable normales.
+5) En el bloque END usa dos órdenes printf: la primera con el formato
+"Cuentas de sistema: %d\n" y sistema+0, y la segunda con el formato
+"Cuentas normales: %d\n" y normales+0.
+Escribe solo la definición de la función, sin shebang y sin llamarla.
+Devuelve solo el código, dentro de un único bloque.

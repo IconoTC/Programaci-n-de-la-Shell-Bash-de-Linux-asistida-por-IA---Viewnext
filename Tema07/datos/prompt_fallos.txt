@@ -1,0 +1,12 @@
+Escribe un script Bash llamado fallos_por_ip.sh que reciba como único argumento un registro
+de accesos. Cada línea tiene siete campos separados por espacios: fecha, hora, servidor,
+servicio, usuario, dirección IP y estado.
+1) Si no recibe exactamente un argumento, escribe en la salida de errores
+"Uso: fallos_por_ip.sh fichero" y termina con estado 2.
+2) Si el fichero no existe, escribe un mensaje en la salida de errores y termina con
+estado 1.
+3) Con un único awk, comprueba que el campo 7 es FAIL y, en ese mismo programa, escribe el
+campo 6, la dirección IP. No uses cut.
+4) Une la salida de awk con tuberías a estas tres órdenes, en este orden: sort sin opciones,
+uniq -c y sort -nr. Así se cuentan los fallos de cada IP, de mayor a menor. No uses sort -u.
+No escribas ningún otro mensaje. Devuelve solo el código, dentro de un único bloque.

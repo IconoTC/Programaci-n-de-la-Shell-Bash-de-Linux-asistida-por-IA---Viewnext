@@ -1,0 +1,15 @@
+Escribe una función Bash llamada listar_fallos que reciba dos argumentos: un registro
+de accesos y una fecha. Cada línea del registro tiene siete campos separados por
+espacios: fecha, hora, servidor, servicio, usuario, dirección IP y estado.
+1) Usa un único awk. Pásale la fecha "$2" con la opción -v, en una variable de awk
+llamada fecha, y escribe el fichero "$1" al final, después del programa.
+2) Selecciona las líneas en las que el campo 1 es igual a la variable fecha y el
+campo 7 es FAIL.
+3) De cada línea seleccionada escribe los campos 2, 3, 5 y 6 separados por un espacio
+y suma 1 a la variable contador.
+4) En el bloque END usa printf con el formato "Fallos del %s: %d\n" y, como
+argumentos, la variable fecha y contador+0.
+5) El bloque END tiene una sola orden, ese printf. En todo el programa de awk no
+aparece la palabra if. No escribas ningún otro mensaje.
+Escribe solo la definición de la función, sin shebang y sin llamarla.
+Devuelve solo el código, dentro de un único bloque.

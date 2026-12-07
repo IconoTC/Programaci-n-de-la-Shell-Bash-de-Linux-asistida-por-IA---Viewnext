@@ -1,0 +1,72 @@
+# shellcheck shell=bash
+# comprobar.lib: funciones comunes de los comprobadores (se carga con source)
+directorio_src=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+datos_globales="$directorio_src/../../datos_globales"
+datos_tema="$directorio_src/../datos"
+directorio_modulos="$directorio_src/../practicas"
+errores=0
+trabajo=$(mktemp -d)
+trap 'rm -rf "$trabajo"' EXIT
+
+correcto() { echo "OK     $1"; }
+incorrecto() { echo "ERROR  $1"; errores=$(( errores + 1 )); }
+
+# Comprueba que el módulo existe, no tiene errores de sintaxis, define la
+# función y no escribe nada al cargarla
+preparar_modulo() {
+    modulo="$directorio_modulos/$1"
+    funcion=$2
+    local salida
+    if [[ ! -f $modulo ]]; then
+        incorrecto "no existe practicas/$1"
+        terminar
+    fi
+    if ! bash -n "$modulo" 2> /dev/null; then
+        incorrecto "$1 tiene errores de sintaxis (revisa con bash -n)"
+        terminar
+    fi
+    salida=$(timeout 10 bash -c 'source "$1"' _ "$modulo" 2>&1 < /dev/null)
+    if [[ -n $salida ]]; then
+        incorrecto "$1 solo debe definir la función, sin ejecutar nada"
+        terminar
+    fi
+    if ! timeout 10 bash -c 'source "$1"; declare -F "$2"' _ "$modulo" "$funcion" \
+        > /dev/null 2>&1 < /dev/null; then
+        incorrecto "$1 no define la función $funcion"
+        terminar
+    fi
+    correcto "$1 define la función $funcion"
+}
+
+# Llama a la función en una shell nueva. Deja salida y estado
+llamar() {
+    salida=$(cd "$trabajo" &&
+        timeout 10 bash -c 'set -euo pipefail; source "$1"; shift; "$@"' \
+            _ "$modulo" "$funcion" "$@" 2> "$trabajo/errores.txt" < /dev/null)
+    estado=$?
+}
+
+normalizar() { sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' <<< "$1"; }
+
+# comparar descripción salida_esperada estado_esperado
+comparar() {
+    if [[ $(normalizar "$salida") != "$(normalizar "$2")" ]]; then
+        incorrecto "$1: la salida no es la esperada"
+        echo "--- esperada"; echo "$2"
+        echo "--- obtenida"; echo "$salida"; cat "$trabajo/errores.txt"
+        echo "---"
+    elif (( estado != $3 )); then
+        incorrecto "$1: estado $estado, se esperaba $3"
+    else
+        correcto "$1"
+    fi
+}
+
+terminar() {
+    if (( errores )); then
+        echo "Resultado: $errores comprobaciones con error"
+        exit 1
+    fi
+    echo "Resultado: todo correcto"
+    exit 0
+}

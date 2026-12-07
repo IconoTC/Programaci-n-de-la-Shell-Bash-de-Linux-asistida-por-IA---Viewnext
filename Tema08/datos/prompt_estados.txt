@@ -1,0 +1,6 @@
+Escribe una función Bash llamada contar_por_estado que reciba como primer
+argumento la ruta de un registro de accesos. Cada línea tiene siete campos
+separados por espacios y el campo 7 es el estado (OK o FAIL). La función escribe
+cuántas líneas hay de cada estado, de mayor a menor número de líneas.
+Usa una tubería con awk, sort y uniq -c.
+Escribe solo la definición de la función, sin llamarla, en un único bloque.

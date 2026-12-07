@@ -1,0 +1,6 @@
+sshd active
+cron active
+nginx failed
+rsyslog active
+mariadb inactive
+cups active

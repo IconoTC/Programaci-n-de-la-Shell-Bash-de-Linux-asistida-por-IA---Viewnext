@@ -1,0 +1,18 @@
+Escribe un script Bash llamado extraer_fallos.sh que reciba un registro de accesos y guarde
+en informe.txt las líneas que contengan FAIL en cualquier posición.
+1) Empieza con el modo estricto de Bash (set -euo pipefail).
+2) Define una función uso que escriba con echo y >&2 el mensaje
+"Uso: extraer_fallos.sh [-v] fichero" y termine con exit 2.
+3) Inicializa verbose a 0. Lee las opciones con getopts y la cadena ":v":
+-v pone verbose a 1 y cualquier otra opción llama a uso. Elimina después las opciones
+leídas con shift y OPTIND y comprueba con [[ $# -eq 1 ]] que queda un único argumento.
+Si no, llama a uso.
+4) Si el fichero no existe, escribe un error con echo y >&2 y termina con exit 1.
+5) Crea un temporal con mktemp y bórralo siempre al terminar con trap, en la forma
+trap 'orden' EXIT (la orden entre comillas simples y EXIT al final). La orden es rm -f.
+6) Redirige a ese temporal con > las líneas con FAIL, con grep y sin tee. Si no hay ninguna,
+grep termina con 1 y set -e detendría el script: añade || true al final de esa línea. Si
+verbose vale 1, muestra el temporal en pantalla. Mueve el temporal a informe.txt con mv y
+escribe "Informe guardado en informe.txt".
+No escribas ningún otro mensaje ni comentario fuera del código.
+Devuelve solo el código, dentro de un único bloque.

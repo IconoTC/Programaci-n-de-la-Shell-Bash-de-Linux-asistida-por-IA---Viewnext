@@ -1,0 +1,15 @@
+Escribe una función Bash llamada revisar_servicios que reciba como primer argumento
+un fichero. Cada línea tiene dos campos separados por un espacio: nombre del servicio
+y estado.
+1) Declara con local las variables nombre y estado, y con local -a un array vacío
+llamado no_activos. No declares ningún contador.
+2) Lee el fichero "$1" línea a línea con while read -r nombre estado y la redirección
+al final del bucle, después de done. No uses tuberías ni cat.
+3) Si el estado es distinto de active, escribe "nombre: estado" y añade el nombre al
+array con no_activos+=("$nombre").
+4) Después del bucle, y antes de cualquier if, escribe siempre "Servicios no activos:
+N", donde N es ${#no_activos[@]}, el número de elementos del array.
+5) Termina la función con return 1 si el array tiene algún elemento, y con return 0
+en caso contrario. No uses exit.
+Escribe solo la definición de la función, sin shebang y sin llamarla.
+Devuelve solo el código, dentro de un único bloque.

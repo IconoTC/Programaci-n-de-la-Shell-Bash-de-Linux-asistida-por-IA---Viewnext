@@ -1,0 +1,16 @@
+Escribe una función Bash llamada guardar_informe que reciba como primer argumento el
+fichero de destino. El texto del informe llega por la entrada estándar.
+1) La primera orden de la función es la asignación temporal=$(mktemp), tal cual, sin
+la palabra local ni ninguna otra delante. La variable temporal debe ser global.
+2) Justo después, haz que el temporal se borre siempre con la línea
+trap 'orden' EXIT, donde la orden es rm -f sobre "$temporal".
+3) Escribe en el temporal con > la cabecera "Informe de administración - FECHA",
+donde FECHA es el resultado de date +%F. Usa una sola orden echo.
+4) Después añade al final del temporal la entrada estándar con la orden cat sin
+argumentos y la redirección >>, para no borrar la cabecera.
+5) Mueve el temporal al destino "$1" con mv. Solo si mv funciona, escribe "Informe
+guardado en DESTINO", donde DESTINO es el primer argumento. Si mv falla, la función
+termina con return 1.
+Escribe solo la definición de la función, sin shebang, sin comentarios y sin
+llamarla.
+Devuelve solo el código, dentro de un único bloque.
