@@ -8,7 +8,12 @@ Cada tema tiene su directorio `TemaNN` con los siguientes subdirectorios, según
 
 - `src/`: scripts del tema (ficheros `.sh`).
 - `datos/`: ficheros de datos que usan los ejercicios.
-- `propuestos/`: scripts de partida de los ejercicios propuestos.
+
+En la raíz, `datos_globales/` reúne los ficheros de datos comunes a varios temas:
+
+- `accesos.log`: registro de 40 accesos de varios servidores. Ocho terminan en `FAIL`.
+- `sin_fallos.log`: el mismo registro sin ninguna línea `FAIL`.
+- `usuarios.txt`: cinco cuentas con el formato de `/etc/passwd`.
 
 Los ficheros que generan los ejercicios se guardan dentro del directorio de cada tema.
 
